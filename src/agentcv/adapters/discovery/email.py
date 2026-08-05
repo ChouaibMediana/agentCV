@@ -29,6 +29,11 @@ ALLOWED_PATH_KEYWORDS = (
     "recrutement",
     "equipe",
     "a-propos",
+    "talent",
+    "nous-rejoindre",
+    "join",
+    "banque",
+    "banking",
 )
 
 PRIORITY_PREFIXES = (
@@ -101,6 +106,21 @@ class EmailDiscoveryAgent:
                 "/about-us",
                 "/fr/contact",
                 "/fr/carrieres",
+                "/nous-rejoindre",
+                "/career",
+                "/talents",
+                "/recrutement",
+                "/fr/recrutement",
+                "/fr/nous-contacter",
+                "/particuliers/recrutement",
+                "/particuliers/contact",
+                "/fr/banques/particuliers/recrutement.html",
+                "/le-groupe/carrieres",
+                "/le-groupe/contacts",
+                "/en/careers",
+                "/en/contact",
+                "/fr/careers",
+                "/fr/jobs",
             ):
                 urls.append(base + path)
         # dedupe preserve order

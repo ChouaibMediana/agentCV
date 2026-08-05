@@ -1,34 +1,39 @@
-# Intégration n8n
+# Intégration n8n — branche Karim (France iOS / banques)
 
 ## Accès
 
 http://localhost:5679
 
-## Workflow unique (rapide)
+## Workflow (tout branché)
 
 Fichier : `n8n/workflows/agentcv-all-in-one.json`
 
-### Execute manually (rapide)
-1. **HR Loop 20 emails** (pas de LLM)
-2. Inbox Monitor
+### Execute manually
+1. **Objectif = 20 emails**
+2. **`POST /webhooks/blast-until`** — boucle qui **ne s'arrête pas** tant que 20 emails ne sont pas envoyés :
+   - scrape offres France iOS/banque
+   - découvre emails RH (banques prioritaires)
+   - envoie candidatures
+   - **te notifie à chaque envoi** sur `abdomediana@gmail.com`
+   - recommence (nouveaux emails/offres) jusqu'à 20
+3. Branche **SUCCÈS** ou **PARTIEL** (message)
+4. Inbox Monitor
+5. Message final
 
-### Cron 07:00 (léger)
-3. Job search **sans LLM** (`run_pipeline: false`, 3 offres/source)
-4. Company discovery légère (sans crawl emails)
+### Cron 08:00
+- Même boucle 20 emails + notifications
 
-## Mode rapide API
+## Notifications
 
-Dans `.env` :
-```
-FAST_MODE=true
-SKIP_LLM=true
-MAX_OFFERS_TO_PROCESS=3
-```
+- Email à Karim (`abdomediana@gmail.com`) à chaque envoi + démarrage + fin
+- Log fichier : `data/output/notifications.log`
 
 ## Import
 
 1. http://localhost:5679  
 2. Import `agentcv-all-in-one.json` (écraser l’ancien)  
-3. Execute  
+3. **Execute**  
 
 Secret : `X-N8N-Secret: change-me-n8n-secret`
+
+Timeout workflow : jusqu'à 1h (boucle longue).

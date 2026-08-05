@@ -1,88 +1,318 @@
-# Emails RH / recrutement fournis pour candidatures PFE Data Scientist / ML
-# Uniquement des adresses listées explicitement (pas inventées).
+# Emails RH / recrutement France — iOS / mobile (freelance ou sur site)
+# Enrichi automatiquement à chaque run n8n (pas d'adresses inventées).
 emails:
-  - { email: hr@xai.ma, company: "xAI Maroc", sector: AI }
-  - { email: h.mounad@acwa-robotics.com, company: "ACWA Robotics", sector: Robotics }
-  - { email: a.karoui@acwa-robotics.com, company: "ACWA Robotics", sector: Robotics }
-  - { email: Della.Han@tesa.com, company: TESA, sector: Tech }
-  - { email: AABDOU@atlasmultiservices.com, company: "Atlas Multiservices", sector: Services }
-  - { email: morocco.hr@sabca.be, company: SABCA, sector: Aerospace }
-  - { email: areli.callisaya@venturatravel.org, company: "Ventura Travel", sector: Other }
-  - { email: Recrutement@managemgroup.com, company: Managem, sector: Industry }
-  - { email: mounia.mansouri@ocpnutricrops.com, company: "OCP NutriCrops", sector: AgriTech }
-  - { email: marie-ermine.doguie@lgm.fr, company: LGM, sector: Engineering }
-  - { email: Chahine.SADOUQ@ocpgroup.ma, company: "OCP Group", sector: Industry }
-  - { email: Lhousin.MAMAS@ocp-ms.com, company: "OCP MS", sector: Industry }
-  - { email: bouchaib.benjdida@ocp-ms.com, company: "OCP MS", sector: Industry }
-  - { email: recrutement_ramh@ramhandling.com, company: "RAM Handling", sector: Aviation }
-  - { email: veronique@groupeadf.teamtailor-mail.com, company: "Groupe ADF", sector: Industry }
-  - { email: nouhaila.boulale@wilmaco.ma, company: Wilmaco, sector: Industry }
-  - { email: YALAOUI-ext@RoyalAirMaroc.com, company: "Royal Air Maroc", sector: Aviation }
-  - { email: alverede.simon@onera.fr, company: ONERA, sector: Aerospace/AI }
-  - { email: melvin.billoire@airbus.com, company: Airbus, sector: Aerospace }
-  - { email: zineb.hasnaoui@safran.ma, company: Safran, sector: Aerospace }
-  - { email: aya.ouardi@safrangroup.com, company: Safran, sector: Aerospace }
-  - { email: recrutement.fgam@figeac-aero.com, company: "Figeac Aero", sector: Aerospace }
-  - { email: Zaineb.saher@safrangroup.com, company: Safran, sector: Aerospace }
-  - { email: karima.nori@safrangroup.com, company: Safran, sector: Aerospace }
-  - { email: benoit.franck@ynsect.com, company: Ynsect, sector: AgriTech }
-  - { email: alboutaleb@royalairmaroc.com, company: "Royal Air Maroc", sector: Aviation }
-  - { email: lsahlaoui@atlasmultiservices.com, company: "Atlas Multiservices", sector: Services }
-  - { email: adilhoumidbennani@gmail.com, company: RH, sector: HR }
-  - { email: Moussafir.medamine@gmail.com, company: RH, sector: HR }
-  - { email: a.SABRI@ocpgroup.ma, company: "OCP Group", sector: Industry }
-  - { email: naim.lahlou@6tech.ma, company: "6Tech", sector: IT }
-  - { email: romain.putod@6tech.ma, company: "6Tech", sector: IT }
-  - { email: aouledsbouria@scor.com, company: SCOR, sector: Insurance/Tech }
-  - { email: anas.had@univ-st-etienne.fr, company: "Univ Saint-Etienne", sector: Research }
-  - { email: audet@isidor.ma, company: Isidor, sector: IT }
-  - { email: el.mehdi.sekkouri.alaoui@oracle.com, company: Oracle, sector: Tech }
-  - { email: emc@emc.ma, company: EMC, sector: IT }
-  - { email: fatima.lakbili@cegelec.com, company: Cegelec, sector: Energy/IT }
-  - { email: fatima.lakbili@vinci-energies.com, company: "Vinci Energies", sector: Energy/IT }
-  - { email: humanresources@groupe-societegenerale.com, company: "Société Générale", sector: FinTech }
-  - { email: pauline.kinsch@abylsen.com, company: Abylsen, sector: IT }
-  - { email: Fatima.elmaazaoui@intelcia.com, company: Intelcia, sector: IT }
-  - { email: msenhaji@lear.com, company: Lear, sector: Automotive/IT }
-  - { email: sennaciri@lear.com, company: Lear, sector: Automotive/IT }
-  - { email: ssila@lear.com, company: Lear, sector: Automotive/IT }
-  - { email: contactrecrutement@axa-services.ma, company: "AXA Services", sector: Insurance }
-  - { email: fz.hermani@gmail.com, company: ONP, sector: Public }
-  - { email: hilal.mariem@gmail.com, company: "Attijariwafa bank", sector: Banking }
-  - { email: assid.houbane@gmail.com, company: "APM Terminals Tangier", sector: Logistics }
-  - { email: saraibenmoussa@gmail.com, company: "G4S Maroc", sector: Services }
-  - { email: widad.idrissi@hotmail.com, company: "Groupe Dislog", sector: Distribution }
-  - { email: ad.idrissi@gmail.com, company: "Wafa Gestion", sector: Finance }
-  - { email: ielmaki.ikram@gmail.com, company: "Horizon RH", sector: HR }
-  - { email: sighidi@centralelaitiere.com, company: "Centrale Laitière", sector: Industry }
-  - { email: issam.ihsane@gmail.com, company: Urbanos, sector: Services }
-  - { email: ijaouharaten@gmail.com, company: Simon, sector: Industry }
-  - { email: live_your-life@hotmail.fr, company: "Groupe Koutoubia", sector: Industry }
-  - { email: mohedimloul@gmail.com, company: "Moralex SARL", sector: Industry }
-  - { email: sb@recrute-it.com, company: "Recrute-IT", sector: IT }
-  - { email: k.jababdi@uniforce.ma, company: "Uniforce Informatique", sector: IT }
-  - { email: jad.recrutement@gmail.com, company: Tersea, sector: IT }
-  - { email: sjabri96@hotmail.com, company: Sicotel, sector: Telecom }
-  - { email: n_jahri@yahoo.fr, company: "Valeo Lighting Systems", sector: Automotive }
-  - { email: c.jutard@kiabi.com, company: Kiabi, sector: Retail }
-  - { email: radouan.khallouki@gefco.ma, company: "GEFCO Maroc", sector: Logistics }
-  - { email: kabbadj@cih.co.ma, company: CIH, sector: Banking }
-  - { email: kalbi.ahlam@gmail.com, company: "Ventec Maroc", sector: Industry }
-  - { email: h.kamil@tmsa.ma, company: "Tanger Med", sector: Logistics }
-  - { email: recrutement@cosumar.co.ma, company: Cosumar, sector: Industry }
-  - { email: yousra.guedira@devoteam.com, company: Devoteam, sector: IT }
-  - { email: fanny.gerer@gmail.com, company: "Automotive Lighting", sector: Automotive }
-  - { email: nathaliegeschwind@yahoo.fr, company: OANDO, sector: Energy }
-  - { email: casus_ali@msn.com, company: "Bull Maroc", sector: IT }
-  - { email: s.genereux@hotmail.fr, company: "INACRE Conseil", sector: Consulting }
-  - { email: basma.ghafir@yahoo.fr, company: "Cercle RH", sector: HR }
-  - { email: alaoui.ismaili.g1@gmail.com, company: "Groupe Walili", sector: Investment }
-  - { email: wafaa.ghaimy@gmail.com, company: Sofac, sector: Finance }
-  - { email: Faycal.Ghandri@gmail.com, company: Faurecia, sector: Automotive }
-  - { email: chehin.gharsallah@oxia-group.com, company: Oxia, sector: IT }
-  - { email: ghennami212@gmail.com, company: Centrelec, sector: Industry }
-  - { email: kguergachi@gmail.com, company: RH, sector: HR }
-  - { email: cguillaneuf@les-menus-services.com, company: "Jade Services", sector: Services }
-  - { email: hraouia_amal@yahoo.fr, company: Wafasalaf, sector: Finance }
-  - { email: najlaa.hachami@hotmail.fr, company: IBM, sector: Tech }
-  - { email: majdaelhaddioui@hotmail.com, company: RH, sector: HR }
+- email: marie-ermine.doguie@lgm.fr
+  company: LGM
+  sector: Engineering
+  country: France
+  source_url: data/hr_emails.yaml
+- email: alverede.simon@onera.fr
+  company: ONERA
+  sector: Aerospace
+  country: France
+  source_url: data/hr_emails.yaml
+- email: melvin.billoire@airbus.com
+  company: Airbus
+  sector: Aerospace
+  country: France
+  source_url: data/hr_emails.yaml
+- email: recrutement.fgam@figeac-aero.com
+  company: Figeac Aero
+  sector: Aerospace
+  country: France
+  source_url: data/hr_emails.yaml
+- email: benoit.franck@ynsect.com
+  company: Ynsect
+  sector: AgriTech
+  country: France
+  source_url: data/hr_emails.yaml
+- email: anas.had@univ-st-etienne.fr
+  company: Univ Saint-Etienne
+  sector: Research
+  country: France
+  source_url: data/hr_emails.yaml
+- email: humanresources@groupe-societegenerale.com
+  company: Société Générale
+  sector: FinTech
+  country: France
+  source_url: data/hr_emails.yaml
+- email: pauline.kinsch@abylsen.com
+  company: Abylsen
+  sector: IT
+  country: France
+  source_url: data/hr_emails.yaml
+- email: c.jutard@kiabi.com
+  company: Kiabi
+  sector: Retail
+  country: France
+  source_url: data/hr_emails.yaml
+- email: yousra.guedira@devoteam.com
+  company: Devoteam
+  sector: IT
+  country: France
+  source_url: data/hr_emails.yaml
+- email: fatima.lakbili@cegelec.com
+  company: Cegelec
+  sector: Energy/IT
+  country: France
+  source_url: data/hr_emails.yaml
+- email: fatima.lakbili@vinci-energies.com
+  company: Vinci Energies
+  sector: Energy/IT
+  country: France
+  source_url: data/hr_emails.yaml
+- email: della.han@tesa.com
+  company: TESA
+  sector: Tech
+  country: France
+  source_url: data/hr_emails.yaml
+- email: chehin.gharsallah@oxia-group.com
+  company: Oxia
+  sector: IT
+  country: France
+  source_url: data/hr_emails.yaml
+- email: aouledsbouria@scor.com
+  company: SCOR
+  sector: Insurance/Tech
+  country: France
+  source_url: data/hr_emails.yaml
+- email: nathaliegeschwind@yahoo.fr
+  company: OANDO
+  sector: Energy
+  country: France
+  source_url: data/hr_emails.yaml
+- email: s.genereux@hotmail.fr
+  company: INACRE Conseil
+  sector: Consulting
+  country: France
+  source_url: data/hr_emails.yaml
+- email: najlaa.hachami@hotmail.fr
+  company: IBM
+  sector: Tech
+  country: France
+  source_url: data/hr_emails.yaml
+- email: el.mehdi.sekkouri.alaoui@oracle.com
+  company: Oracle
+  sector: Tech
+  country: France
+  source_url: data/hr_emails.yaml
+- email: sb@recrute-it.com
+  company: Recrute-IT
+  sector: IT
+  country: France
+  source_url: data/hr_emails.yaml
+- email: email@domain.com
+  company: Amundi
+  sector: Banking
+  country: France
+  source_url: https://about.amundi.com/contact
+- email: dpo@amundi.com
+  company: Amundi
+  sector: Banking
+  country: France
+  source_url: https://about.amundi.com/contact
+- email: privacy@icims.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: serviceomp@test957.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: nolwen.le-coz.external@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: emp2@person.icims.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: wassila.coban.external@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: anne-cecile.vandome.external@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: sara.azevedo.external@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: sophie.huhn@axa.de
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: elodie.nodin.external@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: saurabh.sharma1@axaxl.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: kyle.ofrecio@axa.com.ph
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://careers.axa.com
+- email: axafoundation@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://www.axa.com
+- email: axaessentiall@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://www.axa.com
+- email: ziad.gebran@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://www.axa.com/press
+- email: ahlem.girard@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://www.axa.com/press
+- email: sylwia.tulak@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://www.axa.com/press
+- email: privacy@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://www.axa.com/press
+- email: actionnaires.web@axa.com
+  company: AXA
+  sector: Banking
+  country: France
+  source_url: https://www.axa.com/about-us
+- email: nom@domaine.com
+  company: CIC
+  sector: Banking
+  country: France
+  source_url: https://www.cic.fr/contact
+- email: helene.carlander@worldline.com
+  company: Worldline
+  sector: FinTech
+  country: France
+  source_url: https://worldline.com/press
+- email: virginie.bonnet@worldline.com
+  company: Worldline
+  sector: FinTech
+  country: France
+  source_url: https://worldline.com/press
+- email: contact@service.rosedeals.veepee.fr
+  company: Veepee
+  sector: SaaS
+  country: France
+  source_url: https://www.veepee.fr
+- email: support@getalma.eu
+  company: Veepee
+  sector: SaaS
+  country: France
+  source_url: https://www.veepee.fr
+- email: privacy@vente-privee.com
+  company: Veepee
+  sector: SaaS
+  country: France
+  source_url: https://www.veepee.fr
+- email: gdpr_fr@veepee.com
+  company: Veepee
+  sector: SaaS
+  country: France
+  source_url: https://www.veepee.fr
+- email: support@veepee.com
+  company: Veepee
+  sector: SaaS
+  country: France
+  source_url: https://www.veepee.fr
+- email: info@rosedeal.veepee.fr
+  company: Veepee
+  sector: SaaS
+  country: France
+  source_url: https://www.veepee.fr
+- email: relationconso@fevad.com
+  company: Veepee
+  sector: SaaS
+  country: France
+  source_url: https://www.veepee.fr
+- email: martin.dupont@entreprise.com
+  company: Memo Bank
+  sector: Banking
+  country: France
+  source_url: https://www.memo.bank/careers
+- email: presse@swile.co
+  company: Swile
+  sector: FinTech
+  country: France
+  source_url: https://www.swile.co/press
+- email: fpasquier@image7.fr
+  company: Swile
+  sector: FinTech
+  country: France
+  source_url: https://www.swile.co/press
+- email: ir@adyen.com
+  company: Adyen
+  sector: FinTech
+  country: France
+  source_url: https://www.adyen.com/press
+- email: example@domain.com
+  company: Adyen
+  sector: FinTech
+  country: France
+  source_url: https://www.adyen.com/press
+- email: info@afca.org.au
+  company: Adyen
+  sector: FinTech
+  country: France
+  source_url: https://www.adyen.com/press
+- email: ouvidoria@adyen.com
+  company: Adyen
+  sector: FinTech
+  country: France
+  source_url: https://www.adyen.com/press
+- email: info@fspo.ie
+  company: Adyen
+  sector: FinTech
+  country: France
+  source_url: https://www.adyen.com/press
+- email: consumenten@kifid.nl
+  company: Adyen
+  sector: FinTech
+  country: France
+  source_url: https://www.adyen.com/press
+- email: constance.delencquesaing@payfit.com
+  company: PayFit
+  sector: FinTech
+  country: France
+  source_url: https://payfit.com/press
+- email: support@spendesk.com
+  company: Spendesk
+  sector: FinTech
+  country: France
+  source_url: https://www.spendesk.com
+- email: press@spendesk.com
+  company: Spendesk
+  sector: FinTech
+  country: France
+  source_url: https://www.spendesk.com/press
+- email: partnerships@spendesk.com
+  company: Spendesk
+  sector: FinTech
+  country: France
+  source_url: https://www.spendesk.com/press

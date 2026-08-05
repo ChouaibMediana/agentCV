@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from agentcv.adapters.discovery import COUNTRIES, SECTORS, CompanyDiscoveryAgent, EmailDiscoveryAgent
+from agentcv.adapters.discovery import SECTORS, CompanyDiscoveryAgent, EmailDiscoveryAgent
 from agentcv.config.logging import get_logger
 from agentcv.domain.entities.models import Company, PublicEmail
 
@@ -24,7 +24,7 @@ class DiscoverCompaniesUseCase:
         discover_emails: bool = True,
     ) -> tuple[list[Company], list[PublicEmail]]:
         companies = await self.company_agent.discover(
-            sectors or SECTORS, countries or COUNTRIES, limit=limit
+            sectors or SECTORS, countries or ["France"], limit=limit
         )
         emails: list[PublicEmail] = []
         if discover_emails:

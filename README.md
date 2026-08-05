@@ -48,6 +48,11 @@ pytest
 
 - `data/profile/profile.yaml`
 - `data/profile/cv.md`
+- `data/profile/CV_Abdelkarim_Mediana.pdf`
+
+Branche **karim** : scraping et emails ciblés **France** (freelance / sur site), profil Abdelkarim Mediana (iOS).
+
+Chaque exécution n8n appelle `POST /webhooks/run-cycle` : rotation des recherches, nouvelles offres, nouveaux emails (append `data/hr_emails.yaml`), adaptation CV.
 
 ## Endpoints utiles
 

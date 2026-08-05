@@ -1,147 +1,200 @@
-full_name: Chouaib Mediana
-email: chouaib.mediana@gmail.com
-phone: "+212 773 294 413"
-location: Safi, Maroc
-title: Étudiant en Master Data Science & Intelligence Artificielle
+full_name: Abdelkarim Mediana
+email: abdomediana@gmail.com
+phone: null
+location: Guyancourt / Paris, France
+title: Développeur Senior Lead Mobile iOS
 summary: >
-  Étudiant en Master 1 (Bac+4) en Data Science et Intelligence Artificielle,
-  avec une formation en analyse de données, développement logiciel et systèmes
-  informatiques. Expérience en projets data, BI, web, mobile et orchestration
-  de pipelines ML. Fort intérêt pour le Machine Learning, les pipelines ETL et
-  la prise de décision basée sur les données.
+  Développeur mobile iOS senior (Swift, Objective-C, SwiftUI) avec plus de 8 ans
+  d'expérience bancaire et fintech. Conception, développement, tests et publication
+  App Store d'applications wallet, banque et entreprise. Maîtrise de MVVM, Clean
+  Swift, Combine, REST/SOAP, Firebase, Scrum et collaboration multi-équipes
+  (API, design, métier).
 skills:
-  - Data Science
-  - Machine Learning
-  - Deep Learning
-  - Computer Vision
-  - Analyse de données
-  - ETL
-  - BI
-  - Développement logiciel
-  - Orchestration de pipelines ML
-  - Systèmes multi-agents
-  - Sécurité informatique
-  - Soft Skills
+  - Développement mobile iOS
+  - Architecture mobile (MVVM, Clean Swift, VIPER, MVC, MVP)
+  - Swift / Objective-C / SwiftUI
+  - Publication App Store
+  - Agile / Scrum
+  - Fintech / Banking mobile
+  - Intégration API REST / SOAP
+  - Tests unitaires
+  - Clean Code
+  - Gestion de projet
 technologies:
-  - Python
-  - Pandas
-  - NumPy
-  - scikit-learn
-  - OpenCV
-  - MediaPipe
-  - YOLOv11
-  - FastAPI
-  - Django
-  - Java
-  - Spring Boot
-  - PHP
-  - JavaScript
-  - Flutter
+  - Swift
+  - Objective-C
+  - SwiftUI
+  - Xcode
+  - Combine
+  - Alamofire
+  - CocoaPods
   - Firebase
-  - SQL Server
+  - Google Analytics
+  - Google Maps
+  - Core Data
+  - Room
+  - REST
+  - SOAP
+  - MVVM
+  - Clean Swift
+  - VIPER
+  - Android
+  - Java
+  - Xamarin
+  - C#
+  - Ionic
+  - PhoneGap
+  - HTML5
+  - CSS
+  - JavaScript
+  - PHP
+  - ASP.NET
+  - Node.js
   - MySQL
-  - PostgreSQL
+  - Oracle
+  - MongoDB
+  - SQL Server
   - SQLite
-  - Talend
-  - Power BI
-  - WEKA
-  - MATLAB
-  - Docker
   - Git
+  - Bitbucket
   - GitHub
-  - n8n
-  - NetLogo
-  - Linux
-  - WordPress
-  - Figma
-years_experience: 1.5
+  - Jira
+  - Trello
+  - Pivotal
+years_experience: 8.5
 languages:
-  - Français (B2 – TCF)
-  - Anglais (C1 – EFSET)
+  - Arabe
+  - Français
+  - Anglais
 education:
-  - degree: Master 1 – Data Science et Intelligence Artificielle (Bac+4)
-    school: Faculté des Sciences | Agadir, Maroc
-    year: "2025 – 2026"
-  - degree: Licence – Analyse de Données et Intelligence Artificielle (Bac+3)
-    school: Faculté des Sciences | Agadir, Maroc
-    year: "2024 – 2025"
-  - degree: DUT Génie Informatique – Administration des Réseaux
-    school: École Supérieure de Technologie | Safi, Maroc
-    year: "2022 – 2024"
-  - degree: Baccalauréat Sciences Physiques – Option Française
-    school: Maroc
-    year: "2022"
+  - degree: Master ISI – Ingénierie des Systèmes d'Information
+    school: Université Chouaib Doukkali, Faculté des Sciences
+    year: "2017"
+  - degree: Licence des Études Fondamentales – SC Maths et Informatique
+    school: Université Cadi Ayyad, Faculté Poly-disciplinaire
+    year: "2015"
+  - degree: DEUG – SC Math Info et Applications
+    school: Université Cadi Ayyad, Faculté Poly-disciplinaire
+    year: "2014"
+  - degree: Baccalauréat Sciences Expérimentales – Option Sciences Physiques
+    school: Établissement Salaheddine El Ayyoubi
+    year: "2010"
 experience:
-  - title: Stage PFA – Agent de diagnostic IA / Tutorat intelligent
-    company: Skoolution
-    dates: Juillet 2026 – Septembre 2026
+  - title: Développeur Senior Lead Mobile
+    company: Attijariwafa bank
+    dates: Janvier 2025 – Présent
     description: >
-      Développement d'un agent de diagnostic basé sur l'IA pour l'évaluation
-      adaptative. Implémentation de composants ITS avec IRT, BKT et CAT.
-      Scraping et filtrage de données pour l'alimentation des modèles.
-      Tech: Python, IRT, BKT, CAT, Web Scraping.
-  - title: Stage – Data Center
-    company: Data Center TIJARI
-    dates: Août 2026 (1 mois)
+      Lead développement mobile au sein du premier groupe bancaire marocain.
+      Pilotage et contribution aux applications mobiles bancaires.
+  - title: Freelance Mobile iOS
+    company: HPS (Paris)
+    dates: Août 2023 – Présent
     description: >
-      Immersion au sein du Data Center et découverte des infrastructures et
-      environnements de production.
-  - title: Stage d'Initiation – APIs REST
-    company: COM'ON
-    dates: Juin 2023 – Juillet 2023
+      Applications wallet ZPay, PayVago & GamSwitch. Daily, sprint planning/review,
+      publication App Store, conception, code, tests unitaires, ateliers clients,
+      coordination API/design. Tech: iOS (Xcode & Swift), REST, MVVM, CocoaPods,
+      Firebase, Analytics, Jira, Bitbucket.
+  - title: Freelance Mobile iOS
+    company: Société Générale
+    dates: Février 2023 – Août 2023
     description: >
-      Étude des APIs REST, JSON et XML ; développement d'APIs REST avec PHP.
-      Tech: PHP, REST API, JSON, XML.
+      Applications mobiles SGMA & MySoge. Scrum, mises à jour, développement et
+      tests. Tech: iOS (Xcode & Swift), REST, MVVM, CocoaPods, Firebase, Jira.
+  - title: Consultant Mobile iOS
+    company: NEXTON (Paris)
+    dates: Novembre 2022 – Février 2023
+    description: >
+      Application My Nexton (interne) et intercontrat. Création, code et tests.
+      Tech: iOS (Xcode & SwiftUI), REST, Combine, MVVM, CocoaPods, Firebase, Trello.
+  - title: Consultant Mobile iOS
+    company: Babel (Casablanca)
+    dates: Février 2021 – Novembre 2022
+    description: >
+      Application iOS Attijari Entreprise. Mises à jour, déploiement App Store.
+      Tech: iOS (Xcode & Swift), REST, Alamofire, Clean Swift, CocoaPods, Firebase,
+      Google Maps, CMI, Pivotal.
+  - title: Développeur Mobile iOS
+    company: Adria (Casablanca)
+    dates: Novembre 2020 – Février 2021
+    description: >
+      Applications iOS Bank Assafa, Bank-e et Wallet Smart Flouss. Définition des
+      fonctionnalités, choix langage/architecture, conception, Scrum, ateliers
+      clients, déploiement App Store. Tech: Objective-C, REST, MVC/MVP/VIPER,
+      CocoaPods, Firebase, Google Maps, Jira.
+  - title: Développeur Mobile iOS / Android
+    company: M2M Group (Casablanca)
+    dates: Août 2019 – Novembre 2020
+    description: >
+      Application NAPS. Conception, code, tests, déploiement App Store et Play Store.
+      Tech: iOS (Objective-C, SOAP, MVC), Android (Java, MVP), Firebase, Google Maps, CMI.
+  - title: Chef de projet
+    company: Johnson & Clyde (Casablanca)
+    dates: Mai 2019 – Août 2019
+    description: >
+      Gestion de projets web (Nydar, Olga, Comon…) et création d'applications
+      mobiles natives iOS/Android. Spécifications fonctionnelles, tests client, Trello.
+  - title: Ingénieur d'étude et développement mobile
+    company: Adweb
+    dates: Juillet 2018 – Mai 2019
+    description: >
+      Applications natives iOS/Android BAB et La Mas ; maintenance Salon du Cheval
+      (hybride Ionic).
+  - title: Ingénieur d'étude et développement
+    company: Omniyat (Casablanca)
+    dates: Novembre 2017 – Juillet 2018
+    description: >
+      Applications mobiles natives Xamarin/C# ; site web Tricolis (ASP.NET, C#) ;
+      bases SQL Server.
+  - title: Stage PFE (6 mois)
+    company: ALTR Business / HPCR (Rabat)
+    dates: Avril 2017 – Octobre 2017
+    description: >
+      Mise à jour d'application mobile hybride ; modification de l'application
+      PassTime (native iOS).
 projects:
-  - name: Système de Détection de Fraude Académique (Multi-Factor AI)
+  - name: Wallet mobile (ZPay, PayVago, GamSwitch)
     description: >
-      Surveillance d'examens à distance en temps réel basée sur un modèle
-      probabiliste multi-facteurs : gaze & pose 3D (MediaPipe), objets interdits
-      (YOLOv11), analyse comportementale, fusion asynchrone anti-faux-positifs
-      et automatisation des rapports (n8n).
-  - name: ML Pipeline Orchestrator
-    description: >
-      Framework Python orchestrant le cycle de vie ML (ingestion, preprocessing,
-      entraînement, déploiement), entraînement asynchrone, hyperparamètres et
-      déploiement FastAPI avec registre de modèles (ABC, décorateurs, fail-fast).
-      Repo: https://github.com/ChouaibMediana/Orchestration_Engine
-  - name: Application Mobile de Contrôle Technique (PFE)
-    description: >
-      Application mobile de gestion des rendez-vous de contrôle technique avec
-      notifications push. Tech: Flutter, Firebase.
-  - name: Prédiction de Prix de Véhicules d'Occasion
-    description: >
-      Régression supervisée (Kaggle) : feature engineering, Régression linéaire,
-      Random Forest, Gradient Boosting. Tech: Python, scikit-learn.
-  - name: Adaptive Testing (IRT / BKT / CAT / LLM)
-    description: >
-      Projet lié à l'évaluation adaptative et au tutorat intelligent.
-      Repo: https://github.com/ChouaibMediana/Adaptive_testing-IRT-BKT-CAT-LLM-
-certifications:
-  - name: Oracle AI Agent Studio for Fusion Applications Foundations Associate
-    issuer: Oracle
-  - name: CCNA 2 – Cisco Certified Network Associate
-    issuer: Cisco Systems
-  - name: Certificat Soft Skills
-    issuer: Communication, travail en équipe, gestion du temps
+      Applications wallet iOS pour HPS — paiements, publication store, MVVM,
+      Firebase Analytics.
+  - name: SGMA & MySoge
+    description: Applications bancaires Société Générale (iOS, Swift, MVVM).
+  - name: Attijari Entreprise
+    description: Application iOS entreprise Attijariwafa (Clean Swift, Alamofire, CMI).
+  - name: Bank Assafa / Bank-e / Smart Flouss
+    description: Suite bancaire et wallet iOS (Objective-C, VIPER/MVC/MVP).
+  - name: NAPS
+    description: Application mobile iOS/Android (SOAP, Firebase, Google Maps, CMI).
 preferences:
   remote: true
-  seeking: PFE Data Scientist / Machine Learning — 6 mois — 2027
-  duration_months: 6
-  target_year: 2027
+  onsite: true
+  france_only: true
+  seeking: France — Lead Mobile iOS banques / fintech — freelance, mission ou CDI sur site
+  duration_months: null
+  target_year: 2026
   contract_types:
-    - internship
+    - freelance
     - contract
     - full_time
   keywords:
-    - PFE
-    - stage
-    - internship
-    - Data Scientist
-    - Machine Learning
-    - ML
-    - AI
+    - iOS
+    - Swift
+    - SwiftUI
+    - Mobile
+    - Lead Mobile
+    - Fintech
+    - Banking
+    - Banque
+    - Wallet
+    - Paiement
+    - Xcode
+    - freelance
+    - mission
+    - CDI
+    - France
+    - Paris
+    - Société Générale
+    - HPS
+    - mobile banking
   links:
-    github: https://github.com/ChouaibMediana
-    linkedin: https://www.linkedin.com/in/chouaib-mediana-863139311/
-  base_cv_pdf: data/profile/CV_Chouaib_Mediana.pdf
+    linkedin: https://ma.linkedin.com/in/abdelkarim-mediana-4707a8120
+  base_cv_pdf: data/profile/CV_Abdelkarim_Mediana.pdf

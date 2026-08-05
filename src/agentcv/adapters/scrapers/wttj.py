@@ -36,41 +36,46 @@ class WelcomeToTheJungleScraper:
         client = await self._get_client()
         owns = self._client is None
         offers: list[JobOffer] = []
+        seen: set[str] = set()
         try:
-            response = await client.get(
-                self.SEARCH_URL,
-                params={"query": query, "page": 1},
-            )
-            if response.status_code != 200:
-                logger.warning("wttj_http", status=response.status_code)
-                return self._fallback_offers(query, limit)
-            soup = BeautifulSoup(response.text, "lxml")
-            cards = soup.select("li[data-testid='search-result'], article, a[href*='/jobs/']")
-            seen: set[str] = set()
-            for card in cards:
-                link = card if card.name == "a" else card.select_one("a[href*='/jobs/']")
-                if not link or not link.get("href"):
-                    continue
-                href = link["href"]
-                if href.startswith("/"):
-                    href = f"https://www.welcometothejungle.com{href}"
-                if href in seen:
-                    continue
-                seen.add(href)
-                title = link.get_text(strip=True) or query
-                company_el = card.select_one("[data-testid='job-card-organization'], .company")
-                company = company_el.get_text(strip=True) if company_el else "Entreprise"
-                offer = make_offer(
-                    source=JobSource.WELCOME_TO_THE_JUNGLE,
-                    external_id=href,
-                    title=title[:200],
-                    company=company,
-                    url=href,
-                    location=locations[0] if locations else "France",
-                    description=card.get_text(" ", strip=True)[:3000],
-                    raw={"html_snippet": str(card)[:2000]},
+            for page in range(1, 4):
+                response = await client.get(
+                    self.SEARCH_URL,
+                    params={"query": query, "page": page},
                 )
-                offers.append(offer)
+                if response.status_code != 200:
+                    logger.warning("wttj_http", status=response.status_code, page=page)
+                    if page == 1:
+                        return self._fallback_offers(query, limit)
+                    break
+                soup = BeautifulSoup(response.text, "lxml")
+                cards = soup.select("li[data-testid='search-result'], article, a[href*='/jobs/']")
+                for card in cards:
+                    link = card if card.name == "a" else card.select_one("a[href*='/jobs/']")
+                    if not link or not link.get("href"):
+                        continue
+                    href = link["href"]
+                    if href.startswith("/"):
+                        href = f"https://www.welcometothejungle.com{href}"
+                    if href in seen:
+                        continue
+                    seen.add(href)
+                    title = link.get_text(strip=True) or query
+                    company_el = card.select_one("[data-testid='job-card-organization'], .company")
+                    company = company_el.get_text(strip=True) if company_el else "Entreprise"
+                    offer = make_offer(
+                        source=JobSource.WELCOME_TO_THE_JUNGLE,
+                        external_id=href,
+                        title=title[:200],
+                        company=company,
+                        url=href,
+                        location=locations[0] if locations else "France",
+                        description=card.get_text(" ", strip=True)[:3000],
+                        raw={"html_snippet": str(card)[:2000], "page": page},
+                    )
+                    offers.append(offer)
+                    if len(offers) >= limit:
+                        break
                 if len(offers) >= limit:
                     break
             if not offers:

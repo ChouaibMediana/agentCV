@@ -74,6 +74,7 @@ class CompanySector(StrEnum):
     DEVOPS = "DevOps"
     SOFTWARE = "Software Engineering"
     FINTECH = "FinTech"
+    BANKING = "Banking"
     HEALTHTECH = "HealthTech"
     EDTECH = "EdTech"
     SAAS = "SaaS"

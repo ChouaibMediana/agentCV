@@ -73,23 +73,32 @@ class MatchingService:
 
         required_years = analysis.years_experience or 0.0
         level = (analysis.level or "").lower()
+        contract = (analysis.contract_type or "").lower()
         seeking = str((profile.preferences or {}).get("seeking", "")).lower()
-        internship_track = any(
-            k in level or k in seeking
-            for k in ("intern", "stage", "pfe", "junior", "student", "alternance")
-        )
+        prefs = profile.preferences or {}
+        contract_prefs = {str(c).lower() for c in (prefs.get("contract_types") or [])}
 
-        if internship_track:
-            # For PFE/stage: years requirements are often overstated by LLMs
-            experience_score = 0.9 if required_years <= 3 else 0.75
-        elif required_years <= 0:
+        mobile_track = any(
+            k in level or k in seeking or k in " ".join(required_tech | required_skills)
+            for k in ("ios", "swift", "mobile", "swiftui", "xcode")
+        )
+        freelance_track = any(
+            k in contract or k in seeking or k in level
+            for k in ("freelance", "contract", "mission", "portage", "indépendant", "independant")
+        ) or ("freelance" in contract_prefs) or ("contract" in contract_prefs)
+
+        if required_years <= 0:
             experience_score = 0.85
         elif profile.years_experience >= required_years:
             experience_score = 1.0
         elif profile.years_experience >= required_years * 0.7:
-            experience_score = 0.75
+            experience_score = 0.8
         else:
             experience_score = max(0.0, profile.years_experience / required_years)
+
+        # Senior mobile profile: soft-penalize junior/intern postings
+        if any(k in level for k in ("intern", "stage", "pfe", "junior", "alternance", "student")):
+            experience_score *= 0.55
 
         global_score = (
             skills_score * self.skills_weight
@@ -97,8 +106,18 @@ class MatchingService:
             + technologies_score * self.technologies_weight
         )
 
-        # Small boost when technologies clearly overlap for student PFE
-        if internship_track and technologies_score >= 0.4:
+        if mobile_track and technologies_score >= 0.35:
+            global_score = min(1.0, global_score + 0.10)
+        if freelance_track and mobile_track:
+            global_score = min(1.0, global_score + 0.05)
+
+        # Boost banques / fintech (expérience Karim: SG, HPS, wallets, Attijari…)
+        blob = " ".join(required_tech | required_skills | {level, contract, seeking}).lower()
+        banking_track = any(
+            k in blob
+            for k in ("bank", "banque", "fintech", "wallet", "paiement", "payment", "cmi")
+        )
+        if banking_track and mobile_track:
             global_score = min(1.0, global_score + 0.08)
 
         return MatchScore(
@@ -113,6 +132,8 @@ class MatchingService:
                 "missing_technologies": sorted(required_tech - profile_tech),
                 "required_years": required_years,
                 "profile_years": profile.years_experience,
-                "internship_track": internship_track,
+                "mobile_track": mobile_track,
+                "freelance_track": freelance_track,
+                "banking_track": banking_track,
             },
         )

@@ -87,9 +87,9 @@ class Settings(BaseSettings):
     glassdoor_api_key: str = ""
     wellfound_api_key: str = ""
 
-    default_query: str = "machine learning engineer"
+    default_query: str = "développeur iOS Swift freelance Lead Mobile"
     default_locations: str = (
-        "Morocco,France,Belgium,Switzerland,Canada,Germany,Spain,United Kingdom,United States"
+        "France,Paris,Lyon,Nantes,Bordeaux,Toulouse,Lille,Remote France"
     )
 
     @property

@@ -42,51 +42,60 @@ def _extract_json(text: str) -> dict[str, Any]:
 def _heuristic_analysis(offer: JobOffer) -> JobAnalysis:
     text = f"{offer.title}\n{offer.description}".lower()
     tech_vocab = [
-        "python",
+        "swift",
+        "swiftui",
+        "objective-c",
+        "xcode",
+        "combine",
+        "alamofire",
+        "cocoapods",
+        "firebase",
+        "uikit",
+        "core data",
+        "mvvm",
+        "viper",
+        "clean swift",
+        "rest",
+        "soap",
+        "kotlin",
         "java",
+        "android",
+        "react native",
+        "flutter",
+        "python",
         "javascript",
         "typescript",
-        "react",
         "node",
         "aws",
         "azure",
-        "gcp",
         "docker",
         "kubernetes",
-        "pytorch",
-        "tensorflow",
-        "sklearn",
         "sql",
-        "spark",
-        "fastapi",
-        "django",
-        "llm",
-        "nlp",
-        "opencv",
-        "rust",
-        "go",
-        "redis",
         "postgresql",
         "mongodb",
-        "kafka",
-        "airflow",
-        "mlflow",
-        "langchain",
+        "git",
+        "jira",
+        "bitbucket",
     ]
     skill_vocab = [
-        "machine learning",
-        "deep learning",
-        "data science",
-        "computer vision",
-        "devops",
-        "mlops",
+        "ios",
+        "mobile",
+        "lead mobile",
+        "fintech",
+        "banking",
+        "wallet",
+        "app store",
+        "freelance",
+        "scrum",
+        "agile",
+        "architecture mobile",
+        "tests unitaires",
+        "clean code",
         "backend",
         "frontend",
         "full stack",
-        "cybersecurity",
+        "devops",
         "cloud",
-        "nlp",
-        "robotics",
     ]
     technologies = [t for t in tech_vocab if t in text]
     skills = [s for s in skill_vocab if s in text]
@@ -94,16 +103,25 @@ def _heuristic_analysis(offer: JobOffer) -> JobAnalysis:
     m = re.search(r"(\d+)\+?\s*(?:years|ans|années)", text)
     if m:
         years = float(m.group(1))
+    contract = offer.contract_type.value
+    if any(k in text for k in ("freelance", "mission", "tjm", "portage")):
+        contract = "contract"
+    elif any(k in text for k in ("cdi", "full-time", "full time", "permanent")):
+        contract = "full_time"
     return JobAnalysis(
         skills=skills or [offer.title],
         technologies=technologies,
         years_experience=years,
         degree=None,
-        languages=["English", "French"] if "english" in text or "français" in text else [],
+        languages=["French", "English"] if "english" in text or "anglais" in text or "français" in text else ["French"],
         ats_keywords=list({*skills, *technologies, *offer.title.lower().split()[:5]}),
-        level="senior" if "senior" in text else ("junior" if "junior" in text else "mid"),
+        level=(
+            "senior"
+            if any(k in text for k in ("senior", "lead", "confirmé", "confirme"))
+            else ("junior" if "junior" in text else "mid")
+        ),
         location=offer.location,
-        contract_type=offer.contract_type.value,
+        contract_type=contract,
         summary=offer.title,
     )
 
@@ -175,7 +193,10 @@ class OpenAILLMAdapter:
             return self._fallback_cv(profile, offer, analysis, cv_text)
         try:
             system = (
-                "You are an expert ATS CV writer. Output Markdown CV only. " + NO_FABRICATION
+                "You are an expert ATS CV writer for a Senior iOS / Lead Mobile developer "
+                "targeting France roles (CDI, freelance, on-site or hybrid). "
+                "Output Markdown CV only. Adapt emphasis to the offer (Swift, SwiftUI, "
+                "fintech, banking, architecture) without inventing facts. " + NO_FABRICATION
             )
             user = (
                 f"Job: {offer.title} at {offer.company}\n"
@@ -204,7 +225,8 @@ class OpenAILLMAdapter:
             return self._fallback_letter(profile, offer, analysis)
         try:
             system = (
-                "You write unique, specific cover letters in Markdown. "
+                "You write unique, specific cover letters in French Markdown for France "
+                "iOS/mobile roles (freelance mission or on-site/CDI). "
                 "Mention company, role, relevant true skills and motivation. "
                 "Never write a generic letter. " + NO_FABRICATION
             )
@@ -321,14 +343,30 @@ class OpenAILLMAdapter:
         self, profile: UserProfile, offer: JobOffer, analysis: JobAnalysis
     ) -> str:
         skills = ", ".join((analysis.skills or profile.skills)[:6])
+        linkedin = (profile.preferences or {}).get("links", {}).get("linkedin", "")
+        blob = f"{offer.company} {offer.title} {offer.description}".lower()
+        banking = any(
+            k in blob for k in ("bank", "banque", "fintech", "wallet", "paiement", "payment")
+        )
+        banking_para = (
+            " Fort d'expériences mobile banking / wallet (Société Générale, HPS, "
+            "Attijari Entreprise, apps de paiement), "
+            if banking
+            else " "
+        )
         return (
             f"# Lettre de motivation — {offer.title}\n\n"
+            f"**Destinataire :** {offer.company}\n\n"
             f"Madame, Monsieur,\n\n"
-            f"Je souhaite postuler au poste de **{offer.title}** au sein de **{offer.company}**. "
-            f"Fort(e) de {profile.years_experience} années d'expérience et de compétences en {skills}, "
-            f"je suis motivé(e) à contribuer aux enjeux de votre équipe.\n\n"
-            f"Mes projets et expériences liés à {', '.join(analysis.technologies[:5]) or 'vos technologies'} "
-            f"me permettent d'apporter une valeur immédiate, sans inventer de parcours.\n\n"
+            f"Je souhaite postuler au poste de **{offer.title}** au sein de **{offer.company}** "
+            f"({offer.location or 'France'})."
+            f"{banking_para}"
+            f"Développeur Senior Lead Mobile iOS avec {profile.years_experience} années d'expérience "
+            f"(Swift, SwiftUI, fintech/banque), je peux intervenir en freelance ou sur site.\n\n"
+            f"Compétences en lien avec votre besoin : {skills}. "
+            f"Technologies : {', '.join(analysis.technologies[:5]) or 'iOS / Swift'}.\n\n"
+            f"Vous trouverez ci-joint mon CV et ma lettre de motivation adaptés.\n\n"
             f"Je reste disponible pour un échange.\n\n"
-            f"Cordialement,\n{profile.full_name}\n{profile.email}"
+            f"Cordialement,\n{profile.full_name}\n{profile.email}\n"
+            f"{linkedin}"
         )
