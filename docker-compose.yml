@@ -1,0 +1,101 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: agentcv
+      POSTGRES_PASSWORD: agentcv
+      POSTGRES_DB: agentcv
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentcv -d agentcv"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # MailHog optionnel (tests locaux) : docker compose --profile mailhog up
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    profiles: ["mailhog"]
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  api:
+    build: .
+    command: uvicorn agentcv.api.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://agentcv:agentcv@postgres:5432/agentcv
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./templates:/app/templates
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build: .
+    command: python -m agentcv.workers.scheduler
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://agentcv:agentcv@postgres:5432/agentcv
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./templates:/app/templates
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "5679:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5679/
+      GENERIC_TIMEZONE: Europe/Paris
+      N8N_ENCRYPTION_KEY: agentcv-n8n-encryption-key-change-me
+      N8N_WEBHOOK_SECRET: change-me-n8n-secret
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n/workflows:/data/workflows
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  n8n_data:

@@ -1,0 +1,144 @@
+{
+  "name": "AgentCV All-in-One",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-all",
+      "name": "Execute manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 200]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      },
+      "id": "cron-all",
+      "name": "Cron daily 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 480]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/webhooks/applications/hr-blast",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-N8N-Secret", "value": "change-me-n8n-secret" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"target_sent\": 20\n}",
+        "options": { "timeout": 1200000 }
+      },
+      "id": "http-hr",
+      "name": "1. HR Loop 20 emails (FAST)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [320, 200],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/webhooks/mail/monitor",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-N8N-Secret", "value": "change-me-n8n-secret" }
+          ]
+        },
+        "options": { "timeout": 60000 }
+      },
+      "id": "http-inbox",
+      "name": "2. Inbox Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, 200],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/webhooks/jobs/search",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-N8N-Secret", "value": "change-me-n8n-secret" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"run_pipeline\": false,\n  \"limit_per_source\": 3,\n  \"query\": \"PFE Data Scientist Machine Learning internship\"\n}",
+        "options": { "timeout": 180000 }
+      },
+      "id": "http-jobs-light",
+      "name": "3. Light job search (no LLM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [320, 480],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/webhooks/companies/discover",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-N8N-Secret", "value": "change-me-n8n-secret" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"limit\": 8,\n  \"discover_emails\": false\n}",
+        "options": { "timeout": 60000 }
+      },
+      "id": "http-discover-light",
+      "name": "4. Light company discovery",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [560, 480],
+      "continueOnFail": true
+    }
+  ],
+  "connections": {
+    "Execute manually": {
+      "main": [
+        [{ "node": "1. HR Loop 20 emails (FAST)", "type": "main", "index": 0 }]
+      ]
+    },
+    "1. HR Loop 20 emails (FAST)": {
+      "main": [
+        [{ "node": "2. Inbox Monitor", "type": "main", "index": 0 }]
+      ]
+    },
+    "Cron daily 07:00": {
+      "main": [
+        [{ "node": "3. Light job search (no LLM)", "type": "main", "index": 0 }]
+      ]
+    },
+    "3. Light job search (no LLM)": {
+      "main": [
+        [{ "node": "4. Light company discovery", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "description": "Execute = HR send 20 fast. Cron = light scrape without LLM."
+  }
+}

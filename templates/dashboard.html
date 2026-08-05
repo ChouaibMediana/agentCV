@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="refresh" content="30" />
+  <title>AgentCV Dashboard</title>
+  <style>
+    :root {
+      --bg: #101612;
+      --panel: #18231d;
+      --text: #eef5f0;
+      --muted: #9aafa1;
+      --accent: #3fa86f;
+      --accent2: #d4a017;
+      --accent3: #4a8fd8;
+      --line: #2b3a31;
+      --danger: #c75b5b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "IBM Plex Sans", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 480px at 0% 0%, #1c3a2a 0%, transparent 55%),
+        radial-gradient(800px 420px at 100% 10%, #24352c 0%, transparent 50%),
+        var(--bg);
+    }
+    header {
+      padding: 28px 36px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: end;
+    }
+    header h1 { margin: 0; font-size: 28px; letter-spacing: 0.02em; }
+    header p { margin: 8px 0 0; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .badge.on { color: #b8f0c9; border-color: #2f6b48; }
+    .badge.off { color: #f0c9b8; border-color: #6b3f2f; }
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      padding: 28px 36px;
+    }
+    .metric {
+      background: color-mix(in srgb, var(--panel) 92%, black);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      min-height: 120px;
+    }
+    .metric .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric .value { margin-top: 12px; font-size: 40px; font-weight: 700; line-height: 1; }
+    .metric.offers .value { color: var(--accent3); }
+    .metric.emails .value { color: var(--accent2); }
+    .metric.sent .value { color: var(--accent); }
+    .metric .hint { margin-top: 10px; color: var(--muted); font-size: 12px; }
+    section {
+      padding: 0 36px 40px;
+    }
+    section h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    th { color: var(--muted); font-weight: 600; background: #141e19; }
+    tr:last-child td { border-bottom: none; }
+    .status-sent { color: var(--accent); }
+    .status-dry_run_logged { color: var(--accent2); }
+    .footer {
+      padding: 0 36px 36px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AgentCV Dashboard</h1>
+      <p>Suivi scraping & envois — PFE Data Scientist / ML</p>
+    </div>
+    <div>
+      <span class="badge {% if metrics.auto_apply_enabled and not metrics.dry_run %}on{% else %}off{% endif %}">
+        {% if metrics.auto_apply_enabled and not metrics.dry_run %}ENVOI RÉEL ON{% else %}DRY-RUN / ENVOI OFF{% endif %}
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <div class="metric offers">
+      <div class="label">Offres scrapées</div>
+      <div class="value">{{ metrics.offers_scraped }}</div>
+      <div class="hint">Annonces trouvées via les connecteurs</div>
+    </div>
+    <div class="metric emails">
+      <div class="label">Emails scrapés / listés</div>
+      <div class="value">{{ metrics.emails_total }}</div>
+      <div class="hint">
+        Découverts: {{ metrics.emails_scraped }} · Liste RH: {{ metrics.hr_emails_curated }}
+      </div>
+    </div>
+    <div class="metric sent">
+      <div class="label">Emails envoyés</div>
+      <div class="value">{{ metrics.emails_sent }}</div>
+      <div class="hint">Candidatures avec CV + lettre (réel ou dry-run)</div>
+    </div>
+    <div class="metric">
+      <div class="label">Offres avec email envoyé</div>
+      <div class="value">{{ metrics.offers_with_email_sent }}</div>
+      <div class="hint">Entreprises / offres contactées</div>
+    </div>
+    <div class="metric">
+      <div class="label">Entreprises découvertes</div>
+      <div class="value">{{ metrics.companies_discovered }}</div>
+      <div class="hint">Company discovery agent</div>
+    </div>
+    <div class="metric">
+      <div class="label">Seuil matching</div>
+      <div class="value" style="font-size:28px">{{ '%.0f'|format(metrics.match_threshold * 100) }}%</div>
+      <div class="hint">Source métriques: {{ metrics.source }}</div>
+    </div>
+  </main>
+
+  <section>
+    <h2>Derniers envois</h2>
+    {% if metrics.recent_sent %}
+    <table>
+      <thead>
+        <tr>
+          <th>Entreprise</th>
+          <th>Poste</th>
+          <th>Email</th>
+          <th>Score</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in metrics.recent_sent %}
+        <tr>
+          <td>{{ row.company }}</td>
+          <td>{{ row.title }}</td>
+          <td>{{ row.email or '—' }}</td>
+          <td>{{ '%.0f'|format((row.score or 0) * 100) }}%</td>
+          <td class="status-{{ row.status }}">{{ row.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color: var(--muted)">Aucun envoi enregistré en base pour le moment.</p>
+    {% endif %}
+  </section>
+
+  <div class="footer">
+    Généré à {{ generated_at }} · auto-refresh 30s ·
+    <a href="/api/dashboard/metrics">JSON metrics</a> ·
+    <a href="/docs">API docs</a>
+    {% if metrics.db_error %}<br/>DB: {{ metrics.db_error }}{% endif %}
+  </div>
+</body>
+</html>
