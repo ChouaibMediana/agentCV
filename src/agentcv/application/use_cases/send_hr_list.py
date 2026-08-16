@@ -27,16 +27,32 @@ logger = get_logger(__name__)
 OFFSET_FILE = Path("data/output/hr_blast_offset.txt")
 
 
+def _resolve_base_cv(profile) -> Path:
+    """Prefer profile preferences, then official name, then CV_Chouaib (7).pdf."""
+    prefs = profile.preferences or {}
+    candidates = [
+        Path(str(prefs.get("base_cv_pdf") or "")),
+        Path("data/profile/CV_Chouaib_Mediana.pdf"),
+        Path("data/profile/CV_Chouaib (7).pdf"),
+        Path("data/profile/cv_chouaib.pdf"),
+    ]
+    for path in candidates:
+        if path.as_posix() and path.exists():
+            return path
+    return candidates[1]
+
+
 def _letter_for(company: str, profile) -> str:
     return (
-        f"# Lettre de motivation — PFE Data Scientist / Machine Learning\n\n"
+        f"# Lettre de motivation — PFE Data Scientist / ML / Data Engineering\n\n"
         f"**Destinataire :** {company}\n\n"
         f"Madame, Monsieur,\n\n"
         f"Actuellement en Master Data Science & Intelligence Artificielle, je souhaite "
         f"réaliser mon **PFE de 6 mois (2027)** au sein de **{company}**, sur des sujets "
-        f"Data Science / Machine Learning.\n\n"
-        f"Mon parcours combine analyse de données, ML, computer vision et orchestration "
-        f"de pipelines (Python, scikit-learn, FastAPI, n8n).\n\n"
+        f"Data Science, Machine Learning ou Data Engineering.\n\n"
+        f"Mon parcours combine analyse de données, ML, computer vision, Big Data "
+        f"(Hadoop, Spark, Airflow) et orchestration de pipelines "
+        f"(Python, scikit-learn, FastAPI, n8n).\n\n"
         f"Je serais ravi(e) d’échanger sur une opportunité de stage/PFE.\n\n"
         f"Cordialement,\n\n"
         f"**{profile.full_name}**\n"
@@ -97,24 +113,29 @@ class SendToHRListUseCase:
 
         offer = JobOffer(
             source=JobSource.GREENHOUSE,
-            external_id="pfe-ds-ml-2027",
-            title="PFE Data Scientist / Machine Learning (6 mois — 2027)",
+            external_id="pfe-ds-ml-de-2027",
+            title="PFE Data Scientist / ML / Data Engineering (6 mois — 2027)",
             company="Entreprise IT/Tech/AI",
             url="https://github.com/ChouaibMediana",
             location="Maroc / France / Remote",
-            description="Stage PFE 6 mois Data Science Machine Learning",
+            description=(
+                "Stage PFE 6 mois Data Science, Machine Learning ou Data Engineering "
+                "(ETL, Spark, Hadoop, Airflow, pipelines)"
+            ),
             contract_type=ContractType.INTERNSHIP,
         )
 
         out_dir = Path(self.settings.output_dir) / f"hr-blast-{datetime.utcnow().strftime('%Y%m%d-%H%M%S')}"
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        base_cv = Path("data/profile/CV_Chouaib_Mediana.pdf")
+        base_cv = _resolve_base_cv(profile)
         if base_cv.exists():
             cv_pdf = str(out_dir / "CV.pdf")
             Path(cv_pdf).write_bytes(base_cv.read_bytes())
+            logger.info("hr_blast_using_base_cv", path=str(base_cv))
         else:
             cv_pdf = self.pdf.render_cv(load_cv_text(self.settings), str(out_dir / "CV.pdf"))
+            logger.warning("hr_blast_base_cv_missing_fallback_render")
 
         try:
             quota = await RedisQuotaStore.create(self.settings)
@@ -164,11 +185,15 @@ class SendToHRListUseCase:
                 letter_md, str(out_dir / f"CoverLetter_{safe}.pdf")
             )
 
-            subject = f"Candidature PFE Data Scientist / ML (6 mois — 2027) — {profile.full_name}"
+            subject = (
+                f"Candidature PFE Data Scientist / ML / Data Engineering "
+                f"(6 mois — 2027) — {profile.full_name}"
+            )
             body = (
                 f"Bonjour,\n\n"
                 f"Je me permets de vous contacter concernant une opportunité de PFE "
-                f"(6 mois, 2027) en Data Science / Machine Learning au sein de {company}.\n\n"
+                f"(6 mois, 2027) en Data Science, Machine Learning ou Data Engineering "
+                f"au sein de {company}.\n\n"
                 f"Étudiant en Master Data Science & IA, je joins mon CV et ma lettre de motivation.\n\n"
                 f"Cordialement,\n{profile.full_name}\n{profile.email}\n{profile.phone or ''}\n"
                 f"GitHub: https://github.com/ChouaibMediana\n"

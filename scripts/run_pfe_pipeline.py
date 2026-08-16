@@ -1,4 +1,4 @@
-"""PFE-focused run: internship/DS/ML queries, process matches, dry-run apply."""
+"""PFE-focused run: DS/ML/Data Engineering internship queries, process matches, dry-run apply."""
 
 from __future__ import annotations
 
@@ -18,6 +18,26 @@ from agentcv.config.settings import get_settings
 
 
 INTERNSHIP_KEYS = ("intern", "stage", "pfe", "fellowship", "apprent", "alternance", "student")
+TOPIC_KEYS = (
+    "data",
+    "machine learning",
+    "ml ",
+    " ai",
+    "ai ",
+    "pfe",
+    "intern",
+    "stage",
+    "scientist",
+    "deep learning",
+    "data engineer",
+    "data engineering",
+    "etl",
+    "spark",
+    "hadoop",
+    "airflow",
+    "big data",
+    "pipeline",
+)
 
 
 async def main() -> None:
@@ -30,6 +50,12 @@ async def main() -> None:
         "PFE machine learning",
         "ML internship",
         "data scientist internship",
+        "data engineering intern",
+        "stage data engineer",
+        "PFE data engineering",
+        "data engineer internship",
+        "stage big data",
+        "ETL intern spark",
     ]
     registry = ScraperRegistry(
         [
@@ -49,8 +75,7 @@ async def main() -> None:
             if h in seen or o.raw.get("stub"):
                 continue
             blob = f"{o.title} {o.description}".lower()
-            # keep DS/ML related
-            if not any(k in blob for k in ("data", "machine learning", "ml ", " ai", "ai ", "pfe", "intern", "stage", "scientist", "deep learning")):
+            if not any(k in blob for k in TOPIC_KEYS):
                 continue
             seen.add(h)
             all_offers.append(o)
@@ -58,7 +83,15 @@ async def main() -> None:
 
     print("TOTAL", len(all_offers))
     companies, emails = await DiscoverCompaniesUseCase().execute(
-        sectors=["Data Science", "Machine Learning", "Intelligence Artificielle", "LLM", "Startups Tech"],
+        sectors=[
+            "Data Science",
+            "Machine Learning",
+            "Data Engineering",
+            "Big Data",
+            "Intelligence Artificielle",
+            "LLM",
+            "Startups Tech",
+        ],
         countries=["Maroc", "France", "Canada", "Suisse", "Belgique"],
         limit=15,
         discover_emails=True,
@@ -79,7 +112,12 @@ async def main() -> None:
         all_offers,
         key=lambda o: (
             0 if any(k in (o.title + " " + (o.description or "")).lower() for k in INTERNSHIP_KEYS) else 1,
-            0 if any(k in o.title.lower() for k in ("data", "ml", "machine", "ai", "scientist")) else 1,
+            0
+            if any(
+                k in o.title.lower()
+                for k in ("data", "ml", "machine", "ai", "scientist", "engineer", "etl", "spark")
+            )
+            else 1,
             -len(o.description or ""),
         ),
     )
@@ -111,13 +149,21 @@ async def main() -> None:
                     "letter": app.letter_path,
                 }
             )
-            print("PROCESSED", round(app.global_score, 3), app.status.value, "|", offer.company, "|", offer.title[:55])
+            print(
+                "PROCESSED",
+                round(app.global_score, 3),
+                app.status.value,
+                "|",
+                offer.company,
+                "|",
+                offer.title[:55],
+            )
         except Exception as exc:  # noqa: BLE001
             print("FAILED", offer.title[:40], exc)
 
     matched = [r for r in results if r["status"] != "skipped_low_score"]
     out = {
-        "focus": "PFE Data Scientist / ML — 6 mois — 2027",
+        "focus": "PFE Data Scientist / ML / Data Engineering — 6 mois — 2027",
         "offers_found": len(all_offers),
         "processed": results,
         "matched_or_prepared": matched,

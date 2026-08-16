@@ -82,7 +82,17 @@ class ProcessOfferUseCase:
 
         out_dir = Path(self.settings.output_dir) / str(application.id)
         out_dir.mkdir(parents=True, exist_ok=True)
-        cv_pdf = self.pdf.render_cv(cv_md, str(out_dir / "CV.pdf"))
+
+        # Prefer official PDF from profile (CV_Chouaib) when available
+        base_cv_raw = (profile.preferences or {}).get("base_cv_pdf")
+        base_cv = Path(str(base_cv_raw)) if base_cv_raw else None
+        if base_cv and base_cv.exists():
+            cv_pdf = str(out_dir / "CV.pdf")
+            Path(cv_pdf).write_bytes(base_cv.read_bytes())
+            logger.info("process_offer_using_base_cv", path=str(base_cv))
+        else:
+            cv_pdf = self.pdf.render_cv(cv_md, str(out_dir / "CV.pdf"))
+
         letter_pdf = self.pdf.render_cover_letter(letter_md, str(out_dir / "CoverLetter.pdf"))
         documents = OptimizedDocuments(
             cv_markdown=cv_md,

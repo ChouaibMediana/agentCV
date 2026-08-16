@@ -23,9 +23,12 @@ Safi, Maroc | +212 773 294 413 | chouaib.mediana@gmail.com
 - Scraping et filtrage de données pour l'alimentation et l'enrichissement des modèles
 - **Tech :** Python, IRT, BKT, CAT, Web Scraping
 
-### Stage — Data Center TIJARI (Août 2026, 1 mois)
-- Immersion Data Center, infrastructures et environnements de production
-- **Tech :** Data Center, Infrastructure
+### Stage de perfectionnement — Data Engineering & Big Data — Data Center TIJARI (Août 2026, 1 mois)
+- Conception et manipulation de workflows Data Engineering en environnement Big Data
+- Mise en œuvre de Hadoop, HDFS, MapReduce et Apache Spark
+- Orchestration avec Apache Airflow et Apache Oozie
+- Processus d'ingestion, transformation et traitement des données
+- **Tech :** Hadoop, HDFS, MapReduce, Spark, Airflow, Oozie
 
 ### Stage d'Initiation — COM'ON (Juin 2023 – Juillet 2023)
 - Étude des APIs REST, JSON et XML ; développement d'APIs REST avec PHP

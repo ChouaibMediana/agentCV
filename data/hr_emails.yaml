@@ -1,4 +1,4 @@
-# Emails RH / recrutement fournis pour candidatures PFE Data Scientist / ML
+# Emails RH / recrutement fournis pour candidatures PFE Data Scientist / ML / Data Engineering
 # Uniquement des adresses listées explicitement (pas inventées).
 emails:
   - { email: hr@xai.ma, company: "xAI Maroc", sector: AI }

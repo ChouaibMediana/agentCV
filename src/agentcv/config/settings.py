@@ -87,7 +87,8 @@ class Settings(BaseSettings):
     glassdoor_api_key: str = ""
     wellfound_api_key: str = ""
 
-    default_query: str = "machine learning engineer"
+    default_query: str = "data scientist OR data engineer internship"
+
     default_locations: str = (
         "Morocco,France,Belgium,Switzerland,Canada,Germany,Spain,United Kingdom,United States"
     )

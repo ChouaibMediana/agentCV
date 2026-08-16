@@ -1,14 +1,19 @@
+# Identité
 full_name: Chouaib Mediana
 email: chouaib.mediana@gmail.com
 phone: "+212 773 294 413"
 location: Safi, Maroc
 title: Étudiant en Master Data Science & Intelligence Artificielle
+years_experience: 1.5
+
 summary: >
   Étudiant en Master 1 (Bac+4) en Data Science et Intelligence Artificielle,
   avec une formation en analyse de données, développement logiciel et systèmes
   informatiques. Expérience en projets data, BI, web, mobile et orchestration
   de pipelines ML. Fort intérêt pour le Machine Learning, les pipelines ETL et
   la prise de décision basée sur les données.
+
+# Compétences
 skills:
   - Data Science
   - Machine Learning
@@ -16,13 +21,17 @@ skills:
   - Computer Vision
   - Analyse de données
   - ETL
+  - Data Engineering
+  - Big Data
   - BI
   - Développement logiciel
   - Orchestration de pipelines ML
   - Systèmes multi-agents
   - Sécurité informatique
   - Soft Skills
+
 technologies:
+  # Data Science & IA
   - Python
   - Pandas
   - NumPy
@@ -30,22 +39,33 @@ technologies:
   - OpenCV
   - MediaPipe
   - YOLOv11
+  - MATLAB
+  - WEKA
+  # Backend & web
   - FastAPI
   - Django
   - Java
   - Spring Boot
   - PHP
   - JavaScript
+  # Mobile
   - Flutter
   - Firebase
+  # Data Engineering & Big Data
+  - Hadoop
+  - HDFS
+  - MapReduce
+  - Apache Spark
+  - Apache Airflow
+  - Apache Oozie
+  - Talend
+  - Power BI
+  # Bases de données
   - SQL Server
   - MySQL
   - PostgreSQL
   - SQLite
-  - Talend
-  - Power BI
-  - WEKA
-  - MATLAB
+  # Ops & outils
   - Docker
   - Git
   - GitHub
@@ -54,10 +74,12 @@ technologies:
   - Linux
   - WordPress
   - Figma
-years_experience: 1.5
+
 languages:
   - Français (B2 – TCF)
   - Anglais (C1 – EFSET)
+
+# Formation
 education:
   - degree: Master 1 – Data Science et Intelligence Artificielle (Bac+4)
     school: Faculté des Sciences | Agadir, Maroc
@@ -71,6 +93,8 @@ education:
   - degree: Baccalauréat Sciences Physiques – Option Française
     school: Maroc
     year: "2022"
+
+# Expériences
 experience:
   - title: Stage PFA – Agent de diagnostic IA / Tutorat intelligent
     company: Skoolution
@@ -80,18 +104,26 @@ experience:
       adaptative. Implémentation de composants ITS avec IRT, BKT et CAT.
       Scraping et filtrage de données pour l'alimentation des modèles.
       Tech: Python, IRT, BKT, CAT, Web Scraping.
-  - title: Stage – Data Center
-    company: Data Center TIJARI
-    dates: Août 2026 (1 mois)
+
+  - title: Stage de perfectionnement – Data Engineering & Big Data
+    company: Data Center TIJARI – Siège YAKOUM EL MANSOUR
+    dates: Août 2026 – 1 mois
     description: >
-      Immersion au sein du Data Center et découverte des infrastructures et
-      environnements de production.
+      Conception et manipulation de workflows Data Engineering dans un
+      environnement Big Data. Mise en œuvre de Hadoop, HDFS, MapReduce et
+      Apache Spark pour le traitement de données distribuées. Orchestration
+      des traitements avec Apache Airflow et Apache Oozie. Travail sur des
+      processus d'ingestion, transformation et traitement des données.
+      Tech: Hadoop, HDFS, MapReduce, Apache Spark, Airflow, Oozie.
+
   - title: Stage d'Initiation – APIs REST
     company: COM'ON
     dates: Juin 2023 – Juillet 2023
     description: >
       Étude des APIs REST, JSON et XML ; développement d'APIs REST avec PHP.
       Tech: PHP, REST API, JSON, XML.
+
+# Projets
 projects:
   - name: Système de Détection de Fraude Académique (Multi-Factor AI)
     description: >
@@ -99,24 +131,30 @@ projects:
       probabiliste multi-facteurs : gaze & pose 3D (MediaPipe), objets interdits
       (YOLOv11), analyse comportementale, fusion asynchrone anti-faux-positifs
       et automatisation des rapports (n8n).
+
   - name: ML Pipeline Orchestrator
     description: >
       Framework Python orchestrant le cycle de vie ML (ingestion, preprocessing,
       entraînement, déploiement), entraînement asynchrone, hyperparamètres et
       déploiement FastAPI avec registre de modèles (ABC, décorateurs, fail-fast).
       Repo: https://github.com/ChouaibMediana/Orchestration_Engine
+
   - name: Application Mobile de Contrôle Technique (PFE)
     description: >
       Application mobile de gestion des rendez-vous de contrôle technique avec
       notifications push. Tech: Flutter, Firebase.
+
   - name: Prédiction de Prix de Véhicules d'Occasion
     description: >
       Régression supervisée (Kaggle) : feature engineering, Régression linéaire,
       Random Forest, Gradient Boosting. Tech: Python, scikit-learn.
+
   - name: Adaptive Testing (IRT / BKT / CAT / LLM)
     description: >
       Projet lié à l'évaluation adaptative et au tutorat intelligent.
       Repo: https://github.com/ChouaibMediana/Adaptive_testing-IRT-BKT-CAT-LLM-
+
+# Certifications
 certifications:
   - name: Oracle AI Agent Studio for Fusion Applications Foundations Associate
     issuer: Oracle
@@ -124,9 +162,11 @@ certifications:
     issuer: Cisco Systems
   - name: Certificat Soft Skills
     issuer: Communication, travail en équipe, gestion du temps
+
+# Préférences de recherche
 preferences:
   remote: true
-  seeking: PFE Data Scientist / Machine Learning — 6 mois — 2027
+  seeking: PFE Data Scientist / Machine Learning / Data Engineering — 6 mois — 2027
   duration_months: 6
   target_year: 2027
   contract_types:
@@ -141,6 +181,14 @@ preferences:
     - Machine Learning
     - ML
     - AI
+    - Data Engineering
+    - Data Engineer
+    - Big Data
+    - ETL
+    - Spark
+    - Hadoop
+    - Airflow
+    - pipelines
   links:
     github: https://github.com/ChouaibMediana
     linkedin: https://www.linkedin.com/in/chouaib-mediana-863139311/
