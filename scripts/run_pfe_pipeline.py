@@ -31,6 +31,8 @@ TOPIC_KEYS = (
     "deep learning",
     "data engineer",
     "data engineering",
+    "data analyst",
+    "analyste",
     "etl",
     "spark",
     "hadoop",

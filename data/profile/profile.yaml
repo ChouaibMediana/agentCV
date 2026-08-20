@@ -166,7 +166,7 @@ certifications:
 # Préférences de recherche
 preferences:
   remote: true
-  seeking: PFE Data Scientist / Machine Learning / Data Engineering — 6 mois — 2027
+  seeking: PFE Data Scientist / Data Engineer / Data Analyst / Big Data / ML — 6 mois — 2027
   duration_months: 6
   target_year: 2027
   contract_types:
@@ -178,17 +178,23 @@ preferences:
     - stage
     - internship
     - Data Scientist
+    - Data Science
+    - Data Analyst
+    - Analyste de données
     - Machine Learning
     - ML
     - AI
     - Data Engineering
     - Data Engineer
+    - Ingénieur Data
     - Big Data
     - ETL
     - Spark
     - Hadoop
     - Airflow
     - pipelines
+    - Power BI
+    - Business Intelligence
   links:
     github: https://github.com/ChouaibMediana
     linkedin: https://www.linkedin.com/in/chouaib-mediana-863139311/

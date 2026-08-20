@@ -28,6 +28,10 @@ class SMTPEmailAgent:
         msg["From"] = self.settings.smtp_from
         msg["To"] = to
         msg["Subject"] = subject
+        if self.settings.smtp_reply_to:
+            msg["Reply-To"] = self.settings.smtp_reply_to
+        if self.settings.smtp_bcc:
+            msg["Bcc"] = self.settings.smtp_bcc
         msg.set_content(body)
         for path in attachments:
             p = Path(path)
@@ -59,6 +63,9 @@ class SMTPEmailAgent:
         import aiosmtplib
 
         msg = self.build_message(to=to, subject=subject, body=body, attachments=attachments)
+        recipients = [to]
+        if self.settings.smtp_bcc and self.settings.smtp_bcc.lower() not in {to.lower()}:
+            recipients.append(self.settings.smtp_bcc)
         try:
             await aiosmtplib.send(
                 msg,
@@ -67,6 +74,7 @@ class SMTPEmailAgent:
                 username=self.settings.smtp_user or None,
                 password=self.settings.smtp_password or None,
                 start_tls=self.settings.smtp_tls,
+                recipients=recipients,
             )
             logger.info("email_sent", to=to, subject=subject)
             return {"status": "sent", "recipient": to, "subject": subject}

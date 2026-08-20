@@ -67,6 +67,8 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from: str = "candidature@example.com"
     smtp_tls: bool = False
+    smtp_reply_to: str = ""
+    smtp_bcc: str = ""
 
     imap_host: str = "localhost"
     imap_port: int = 1143
@@ -87,7 +89,9 @@ class Settings(BaseSettings):
     glassdoor_api_key: str = ""
     wellfound_api_key: str = ""
 
-    default_query: str = "data scientist OR data engineer internship"
+    default_query: str = (
+        "data scientist OR data engineer OR data analyst OR big data internship"
+    )
 
     default_locations: str = (
         "Morocco,France,Belgium,Switzerland,Canada,Germany,Spain,United Kingdom,United States"

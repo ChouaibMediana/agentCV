@@ -81,11 +81,11 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"run_pipeline\": false,\n  \"limit_per_source\": 3,\n  \"query\": \"PFE Data Scientist Machine Learning internship\"\n}",
-        "options": { "timeout": 180000 }
+        "jsonBody": "{\n  \"run_pipeline\": false,\n  \"limit_per_source\": 15,\n  \"query\": \"data scientist OR data engineer OR data analyst OR big data\"\n}",
+        "options": { "timeout": 600000 }
       },
       "id": "http-jobs-light",
-      "name": "3. Light job search (no LLM)",
+      "name": "3. Job search DS/DE/DA/Big Data",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [320, 480],
@@ -118,7 +118,10 @@
   "connections": {
     "Execute manually": {
       "main": [
-        [{ "node": "1. HR Loop 20 emails (FAST)", "type": "main", "index": 0 }]
+        [
+          { "node": "3. Job search DS/DE/DA/Big Data", "type": "main", "index": 0 },
+          { "node": "1. HR Loop 20 emails (FAST)", "type": "main", "index": 0 }
+        ]
       ]
     },
     "1. HR Loop 20 emails (FAST)": {
@@ -128,10 +131,10 @@
     },
     "Cron daily 07:00": {
       "main": [
-        [{ "node": "3. Light job search (no LLM)", "type": "main", "index": 0 }]
+        [{ "node": "3. Job search DS/DE/DA/Big Data", "type": "main", "index": 0 }]
       ]
     },
-    "3. Light job search (no LLM)": {
+    "3. Job search DS/DE/DA/Big Data": {
       "main": [
         [{ "node": "4. Light company discovery", "type": "main", "index": 0 }]
       ]
@@ -139,6 +142,6 @@
   },
   "settings": { "executionOrder": "v1" },
   "meta": {
-    "description": "Execute = HR send 20 fast. Cron = light scrape without LLM."
+    "description": "Execute = pull offres DS/DE/DA/Big Data + HR 20 emails. Cron = scrape data jobs."
   }
 }

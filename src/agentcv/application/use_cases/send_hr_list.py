@@ -44,12 +44,12 @@ def _resolve_base_cv(profile) -> Path:
 
 def _letter_for(company: str, profile) -> str:
     return (
-        f"# Lettre de motivation — PFE Data Scientist / ML / Data Engineering\n\n"
+        f"# Lettre de motivation — PFE Data Science / Data Engineering / Data Analyst\n\n"
         f"**Destinataire :** {company}\n\n"
         f"Madame, Monsieur,\n\n"
         f"Actuellement en Master Data Science & Intelligence Artificielle, je souhaite "
         f"réaliser mon **PFE de 6 mois (2027)** au sein de **{company}**, sur des sujets "
-        f"Data Science, Machine Learning ou Data Engineering.\n\n"
+        f"Data Science, Data Engineering, Big Data ou Data Analyst.\n\n"
         f"Mon parcours combine analyse de données, ML, computer vision, Big Data "
         f"(Hadoop, Spark, Airflow) et orchestration de pipelines "
         f"(Python, scikit-learn, FastAPI, n8n).\n\n"
@@ -186,13 +186,13 @@ class SendToHRListUseCase:
             )
 
             subject = (
-                f"Candidature PFE Data Scientist / ML / Data Engineering "
+                f"Candidature PFE Data Science / Data Engineering / Data Analyst "
                 f"(6 mois — 2027) — {profile.full_name}"
             )
             body = (
                 f"Bonjour,\n\n"
                 f"Je me permets de vous contacter concernant une opportunité de PFE "
-                f"(6 mois, 2027) en Data Science, Machine Learning ou Data Engineering "
+                f"(6 mois, 2027) en Data Science, Data Engineering, Big Data ou Data Analyst "
                 f"au sein de {company}.\n\n"
                 f"Étudiant en Master Data Science & IA, je joins mon CV et ma lettre de motivation.\n\n"
                 f"Cordialement,\n{profile.full_name}\n{profile.email}\n{profile.phone or ''}\n"

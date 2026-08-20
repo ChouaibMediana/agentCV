@@ -41,6 +41,19 @@ def build_fast_scrapers() -> list:
     ]
 
 
+def build_job_scrapers() -> list:
+    """Public APIs + Morocco/France boards, without authenticated stubs."""
+    return [
+        RemoteOKScraper(),
+        GreenhouseScraper(),
+        LeverScraper(),
+        SmartRecruitersScraper(),
+        EmploiMaScraper(),
+        ReKruteScraper(),
+        WelcomeToTheJungleScraper(),
+    ]
+
+
 class ScraperRegistry:
     def __init__(self, scrapers: list | None = None) -> None:
         self.scrapers = scrapers or build_default_scrapers()
